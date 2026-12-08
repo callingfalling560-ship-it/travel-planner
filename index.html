@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Travel Planner</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #17233c;
+    }
+    header {
+      padding: 22px 8%;
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 22px; font-weight: bold; color: #2864dc; }
+    .hero {
+      text-align: center;
+      padding: 75px 20px 45px;
+      background: #eaf1ff;
+    }
+    h1 { font-size: 42px; margin-bottom: 12px; }
+    .hero p { color: #596780; }
+    .planner {
+      background: white;
+      max-width: 650px;
+      margin: 30px auto;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px #00000010;
+    }
+    label { display: block; margin: 15px 0 7px; font-weight: bold; }
+    input, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dce2ed;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 22px;
+      background: #2864dc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      line-height: 1.8;
+    }
+    footer { text-align: center; padding: 30px; color: #778198; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✈ SmartTravel</div>
+  <span>Explore smarter</span>
+</header>
+
+<section class="hero">
+  <h1>Your next journey starts here.</h1>
+  <p>Discover destinations and plan your next adventure.</p>
+</section>
+
+<div class="planner">
+  <h2>Plan your trip</h2>
+
+  <label>Starting location</label>
+  <input id="start" placeholder="Where are you travelling from?">
+
+  <label>Destination</label>
+  <input id="destination" placeholder="Where do you want to go?">
+
+  <label>Number of days</label>
+  <input id="days" type="number" min="1" placeholder="e.g. 3">
+
+  <label>Budget (₹)</label>
+  <input id="budget" type="number" min="1" placeholder="Your total budget">
+
+  <button onclick="planTrip()">Create my trip plan</button>
+
+  <div id="result"></div>
+</div>
+
+<footer>SmartTravel Planner © 2026</footer>
+
+<script>
+function planTrip() {
+  const start = document.getElementById('start').value;
+  const destination = document.getElementById('destination').value;
+  const days = Number(document.getElementById('days').value);
+  const budget = Number(document.getElementById('budget').value);
+  const result = document.getElementById('result');
+
+  if (!start || !destination || days < 1 || budget < 1) {
+    result.textContent = 'Please fill in all fields correctly.';
+    return;
+  }
+
+  result.innerHTML = `
+    <h3>Your trip details</h3>
+    <p>From: ${start}</p>
+    <p>Destination: ${destination}</p>
+    <p>Duration: ${days} days</p>
+    <p>Budget: ₹${budget.toLocaleString('en-IN')}</p>
+    <p>Your trip details are ready! More planning features are coming soon.</p>
+  `;
+}
+</script>
+
+</body>
+</html>
