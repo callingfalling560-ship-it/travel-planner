@@ -2,123 +2,260 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Travel Planner</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #17233c;
-    }
-    header {
-      padding: 22px 8%;
-      background: white;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo { font-size: 22px; font-weight: bold; color: #2864dc; }
-    .hero {
-      text-align: center;
-      padding: 75px 20px 45px;
-      background: #eaf1ff;
-    }
-    h1 { font-size: 42px; margin-bottom: 12px; }
-    .hero p { color: #596780; }
-    .planner {
-      background: white;
-      max-width: 650px;
-      margin: 30px auto;
-      padding: 30px;
-      border-radius: 16px;
-      box-shadow: 0 5px 25px #00000010;
-    }
-    label { display: block; margin: 15px 0 7px; font-weight: bold; }
-    input, select {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #dce2ed;
-      border-radius: 8px;
-      font-size: 15px;
-    }
-    button {
-      width: 100%;
-      padding: 15px;
-      margin-top: 22px;
-      background: #2864dc;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    #result {
-      margin-top: 20px;
-      line-height: 1.8;
-    }
-    footer { text-align: center; padding: 30px; color: #778198; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yatra - Smart Travel Planner</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f5;color:#17251f;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:white}
+.logo{font-size:24px;font-weight:800;color:#16734b}
+header span{color:#718078;font-size:13px}
+.hero{padding:65px 20px 85px;text-align:center;background:#e6f1e9}
+.hero small{color:#16734b;font-weight:bold;letter-spacing:2px}
+h1{font-size:clamp(34px,6vw,55px);margin:18px 0 12px}
+.hero p{color:#607267}
+.container{max-width:1050px;margin:-38px auto 50px;padding:0 18px}
+.panel{background:white;padding:28px;border-radius:18px;box-shadow:0 8px 35px #142d2010}
+h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:8px}
+input,select{width:100%;padding:14px;border:1px solid #dce4de;border-radius:9px;font-size:15px;background:white}
+button{border:0;background:#16734b;color:white;padding:15px 22px;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
+.mainbtn{width:100%;margin-top:20px}
+#status{margin-top:15px;color:#16734b}
+.results{display:none;margin-top:25px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:20px 0}
+.card{padding:18px;background:#f2f7f3;border-radius:12px}
+.card small{color:#718078}
+.card strong{display:block;font-size:22px;margin-top:9px}
+#map{height:360px;border-radius:13px;margin:18px 0}
+.day{padding:17px 0;border-bottom:1px solid #e6ebe7}
+.day h3{margin:0 0 8px;color:#16734b}
+.day p{line-height:1.6;color:#526258}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.links a{color:#16734b;font-weight:bold}
+footer{text-align:center;padding:35px;color:#7a8980}
+@media(max-width:650px){.grid,.cards{grid-template-columns:1fr}header{padding:18px}.hero{padding:50px 15px 75px}}
+</style>
 </head>
 <body>
-
 <header>
-  <div class="logo">✈ SmartTravel</div>
-  <span>Explore smarter</span>
+ <div class="logo">✦ YATRA</div>
+ <span>EXPLORE INDIA DIFFERENTLY</span>
 </header>
 
 <section class="hero">
-  <h1>Your next journey starts here.</h1>
-  <p>Discover destinations and plan your next adventure.</p>
+ <small>YOUR JOURNEY, SIMPLIFIED</small>
+ <h1>India is waiting for you.</h1>
+ <p>Discover places, explore routes and plan your next adventure.</p>
 </section>
 
-<div class="planner">
-  <h2>Plan your trip</h2>
+<main class="container">
+<section class="panel">
+ <h2>Plan your journey</h2>
+ <div class="grid">
+  <div>
+   <label for="from">Starting city</label>
+   <input id="from" placeholder="e.g. Siliguri">
+  </div>
+  <div>
+   <label for="to">Destination</label>
+   <input id="to" placeholder="e.g. Darjeeling">
+  </div>
+  <div>
+   <label for="days">Duration</label>
+   <select id="days">
+    <option value="1">1 day</option>
+    <option value="2">2 days</option>
+    <option value="3" selected>3 days</option>
+    <option value="4">4 days</option>
+    <option value="5">5 days</option>
+    <option value="7">7 days</option>
+   </select>
+  </div>
+  <div>
+   <label for="budget">Total budget (₹)</label>
+   <input id="budget" type="number" min="500" placeholder="e.g. 10000">
+  </div>
+ </div>
+ <button class="mainbtn" id="plan">Create my travel plan →</button>
+ <p id="status" role="status"></p>
+</section>
 
-  <label>Starting location</label>
-  <input id="start" placeholder="Where are you travelling from?">
+<section class="panel results" id="results">
+ <h2 id="heading">Your travel plan</h2>
+ <div class="cards">
+  <div class="card"><small>TRIP DURATION</small><strong id="duration">-</strong></div>
+  <div class="card"><small>ESTIMATED BUDGET</small><strong id="estimate">-</strong></div>
+  <div class="card"><small>DESTINATION WEATHER</small><strong id="weather">-</strong></div>
+ </div>
 
-  <label>Destination</label>
-  <input id="destination" placeholder="Where do you want to go?">
+ <h2>Your route</h2>
+ <div id="map"></div>
+ <div id="routeinfo"></div>
 
-  <label>Number of days</label>
-  <input id="days" type="number" min="1" placeholder="e.g. 3">
+ <h2>Your suggested itinerary</h2>
+ <div id="itinerary"></div>
 
-  <label>Budget (₹)</label>
-  <input id="budget" type="number" min="1" placeholder="Your total budget">
+ <h2>Budget breakdown</h2>
+ <div id="breakdown"></div>
 
-  <button onclick="planTrip()">Create my trip plan</button>
+ <div class="links" id="external"></div>
+ <p style="font-size:12px;color:#758178">Travel costs are planning estimates, not live hotel or transport quotes. Verify local conditions before travelling. Map and weather data are provided by external services.</p>
+</section>
+</main>
+<footer>YATRA · Discover more. Travel smarter.</footer>
 
-  <div id="result"></div>
-</div>
-
-<footer>SmartTravel Planner © 2026</footer>
-
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-function planTrip() {
-  const start = document.getElementById('start').value;
-  const destination = document.getElementById('destination').value;
-  const days = Number(document.getElementById('days').value);
-  const budget = Number(document.getElementById('budget').value);
-  const result = document.getElementById('result');
+const $ = id => document.getElementById(id);
+let map, routeLayer, markers;
 
-  if (!start || !destination || days < 1 || budget < 1) {
-    result.textContent = 'Please fill in all fields correctly.';
-    return;
-  }
-
-  result.innerHTML = `
-    <h3>Your trip details</h3>
-    <p>From: ${start}</p>
-    <p>Destination: ${destination}</p>
-    <p>Duration: ${days} days</p>
-    <p>Budget: ₹${budget.toLocaleString('en-IN')}</p>
-    <p>Your trip details are ready! More planning features are coming soon.</p>
-  `;
+async function geocode(place) {
+ const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=in&q=' + encodeURIComponent(place);
+ const response = await fetch(url);
+ if(!response.ok) throw Error('Location search unavailable. Try again later.');
+ const data = await response.json();
+ if(!data.length) throw Error('Could not find "' + place + '". Check the spelling.');
+ return {lat:+data[0].lat,lon:+data[0].lon,name:data[0].display_name};
 }
-</script>
 
+async function getWeather(lat,lon) {
+ const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=auto`;
+ const response = await fetch(url);
+ if(!response.ok) throw Error('Weather service unavailable.');
+ return (await response.json()).current;
+}
+
+function weatherName(code) {
+ if(code===0) return 'Clear ☀️';
+ if([1,2,3].includes(code)) return 'Cloudy ☁️';
+ if([45,48].includes(code)) return 'Foggy';
+ if([51,53,55,61,63,65,80,81,82].includes(code)) return 'Rain 🌧️';
+ if([71,73,75,85,86].includes(code)) return 'Snow ❄️';
+ if([95,96,99].includes(code)) return 'Thunderstorm';
+ return 'Variable';
+}
+
+function showMap(a,b) {
+ if(!map) {
+  map=L.map('map').setView([b.lat,b.lon],9);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+   attribution:'&copy; OpenStreetMap contributors'
+  }).addTo(map);
+  routeLayer=L.layerGroup().addTo(map);
+ }
+ routeLayer.clearLayers();
+ const start=L.marker([a.lat,a.lon]).bindPopup('Starting point').addTo(routeLayer);
+ const end=L.marker([b.lat,b.lon]).bindPopup('Destination').addTo(routeLayer);
+ const bounds=L.latLngBounds([[a.lat,a.lon],[b.lat,b.lon]]);
+ map.fitBounds(bounds,{padding:[35,35]});
+ return bounds;
+}
+
+async function getRoute(a,b) {
+ const url=`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=full&geometries=geojson`;
+ const response=await fetch(url);
+ if(!response.ok) throw Error('Route service unavailable.');
+ const data=await response.json();
+ if(!data.routes || !data.routes.length) throw Error('No driving route found.');
+ return data.routes[0];
+}
+
+function createItinerary(place,days,budget) {
+ const ideas=[
+  ['Explore the town','Start with the main town centre, local markets and nearby landmarks.'],
+  ['Nature and viewpoints','Explore nearby natural attractions, viewpoints and scenic locations.'],
+  ['Culture and local food','Discover local culture, historic places and regional food.'],
+  ['Nearby attractions','Visit another popular attraction in the surrounding area.'],
+  ['Relax and explore','Keep the day flexible for places you discover locally.'],
+  ['Photography and shopping','Enjoy scenic spots and explore local shops.'],
+  ['Departure day','Enjoy breakfast and prepare for your return journey.']
+ ];
+ $('itinerary').replaceChildren();
+ for(let i=0;i<days;i++){
+  const item=document.createElement('div');
+  item.className='day';
+  const title=document.createElement('h3');
+  title.textContent='Day '+(i+1)+' — '+ideas[i][0];
+  const desc=document.createElement('p');
+  desc.textContent=ideas[i][1]+' Destination: '+place+'. Check local opening times and travel distances.';
+  item.append(title,desc);
+  $('itinerary').append(item);
+ }
+}
+
+async function planTrip() {
+ const from=$('from').value.trim();
+ const to=$('to').value.trim();
+ const days=+$('days').value;
+ const budget=+$('budget').value;
+ if(!from||!to||!budget||budget<500) {
+  $('status').textContent='Please enter both cities and a budget of at least ₹500.';
+  return;
+ }
+ $('plan').disabled=true;
+ $('status').textContent='Finding locations, route and weather...';
+ $('results').style.display='none';
+ try {
+  const [a,b]=await Promise.all([geocode(from),geocode(to)]);
+  const [weather,route]=await Promise.all([getWeather(b.lat,b.lon),getRoute(a,b)]);
+  const distance=(route.distance/1000).toFixed(1);
+  const hours=(route.duration/3600).toFixed(1);
+  const estimatedDaily=budget/days;
+  const transport=Math.round(budget*.30);
+  const stay=Math.round(budget*.35);
+  const food=Math.round(budget*.20);
+  const activities=budget-transport-stay-food;
+
+  $('heading').textContent=from+' → '+to;
+  $('duration').textContent=days+' days';
+  $('estimate').textContent='₹'+budget.toLocaleString('en-IN');
+  $('weather').textContent=Math.round(weather.temperature_2m)+'°C · '+weatherName(weather.weather_code);
+
+  $('routeinfo').textContent=`Driving route: approximately ${distance} km · ${hours} hours. Actual travel time may vary with traffic, road conditions and stops.`;
+  createItinerary(to,days,budget);
+
+  $('breakdown').replaceChildren();
+  const costs=[
+   ['Transport',transport],
+   ['Stay',stay],
+   ['Food',food],
+   ['Activities and other',activities]
+  ];
+  costs.forEach(([name,value])=>{
+   const p=document.createElement('p');
+   p.textContent=name+': ₹'+value.toLocaleString('en-IN');
+   $('breakdown').append(p);
+  });
+
+  $('external').replaceChildren();
+  const links=[
+   ['Explore '+to,'https://www.openstreetmap.org/search?query='+encodeURIComponent(to)],
+   ['Search attractions','https://www.google.com/maps/search/'+encodeURIComponent(to+' tourist attractions')],
+   ['Find stays','https://www.google.com/maps/search/'+encodeURIComponent('hotels in '+to)]
+  ];
+  links.forEach(([label,url])=>{
+   const link=document.createElement('a');
+   link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+   link.textContent=label;
+   $('external').append(link);
+  });
+
+  $('results').style.display='block';
+  showMap(a,b);
+  setTimeout(()=>map.invalidateSize(),100);
+  $('status').textContent='Your travel plan is ready!';
+ } catch(error) {
+  $('status').textContent=error.message+' Please try again.';
+ } finally {
+  $('plan').disabled=false;
+ }
+}
+$('plan').addEventListener('click',planTrip);
+</script>
 </body>
 </html>
